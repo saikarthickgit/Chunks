@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "bert_frozen", "seed": 1, "test_acc": 0.8448670694205143, "dev_acc": 0.8451162387231089, "best_epoch": 7, "epochs": 8, "train_seconds": 74.0175130367279}

@@ -1,0 +1,1 @@
+{"model": "bilstm", "seed": 0, "test_acc": 0.89284, "dev_acc": 0.8952, "best_epoch": 3, "train_seconds": 121.88186979293823, "epochs": 5, "params": 4248562}

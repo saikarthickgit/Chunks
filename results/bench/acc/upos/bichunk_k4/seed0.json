@@ -1,0 +1,1 @@
+{"task": "upos", "model": "bichunk_k4", "seed": 0, "test_acc": 0.8688610030870384, "dev_acc": 0.8690913446183328, "best_epoch": 6, "epochs": 8, "train_seconds": 68.31234931945801}

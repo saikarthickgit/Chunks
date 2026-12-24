@@ -1,0 +1,1 @@
+{"name": "full", "cfg": {"kind": "full"}, "seed": 1, "test_acc": 0.6345194546059195, "dev_acc": 0.6701061320754716, "best_epoch": 50, "epochs_run": 61, "seconds": 892.6684205532074}

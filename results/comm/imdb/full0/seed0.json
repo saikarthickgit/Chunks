@@ -1,0 +1,1 @@
+{"task": "imdb", "kind": "full", "size": 0, "seed": 0, "test_acc": 0.85392, "dev_acc": 0.864, "train_acc": 0.9843333333333333, "best_epoch": 4, "epochs_run": 5}

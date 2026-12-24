@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "fwd_last", "seed": 2, "test_acc": 0.9374019522398466, "dev_acc": 0.9381688981325014, "best_epoch": 7, "epochs": 8, "train_seconds": 21.87763786315918}

@@ -1,0 +1,1 @@
+{"model": "fwd", "seed": 0, "test_acc": 0.88816, "dev_acc": 0.894, "best_epoch": 4, "train_seconds": 62.91090250015259, "epochs": 5, "params": 4065266}

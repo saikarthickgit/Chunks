@@ -1,0 +1,1 @@
+{"task": "upos", "model": "bert_frozen", "seed": 2, "test_acc": 0.9530529607505112, "dev_acc": 0.9536489939316513, "best_epoch": 6, "epochs": 8, "train_seconds": 72.33211350440979}

@@ -1,0 +1,1 @@
+{"task": "upos", "model": "bilstm", "seed": 2, "test_acc": 0.9126408210720443, "dev_acc": 0.9106914723730437, "best_epoch": 6, "epochs": 8, "train_seconds": 26.659912824630737}

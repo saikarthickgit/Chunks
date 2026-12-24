@@ -1,0 +1,1 @@
+{"task": "upos", "model": "modernbert_ft", "seed": 0, "test_acc": 0.9753437838271258, "dev_acc": 0.9738102842542319, "best_epoch": 2, "epochs": 3, "train_seconds": 87.23540711402893}

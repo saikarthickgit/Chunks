@@ -1,0 +1,1 @@
+{"model": "meet_k2_win2", "seed": 2, "test_acc": 0.87868, "dev_acc": 0.8756, "best_epoch": 4, "train_seconds": 72.52173638343811, "epochs": 5, "params": 4329074}

@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "distilbert_ft", "seed": 0, "test_acc": 0.9419423785740769, "dev_acc": 0.942162560721721, "best_epoch": 2, "epochs": 3, "train_seconds": 63.31809949874878}

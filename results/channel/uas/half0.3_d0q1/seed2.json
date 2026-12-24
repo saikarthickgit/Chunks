@@ -1,0 +1,1 @@
+{"task": "uas", "name": "half0.3_d0q1", "cfg": {"kind": "half", "p": 0.3, "d": 0, "q": 1, "exp": 2}, "seed": 2, "test_acc": 0.8759972737842281, "dev_acc": 0.8751596933886937, "best_epoch": 44, "epochs_run": 55, "seconds": 161.96411728858948, "params": 1358512}

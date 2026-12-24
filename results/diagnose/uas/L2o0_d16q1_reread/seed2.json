@@ -1,0 +1,1 @@
+{"task": "uas", "name": "L2o0_d16q1_reread", "cfg": {"kind": "block", "L": 2, "o": 0, "d": 16, "q": 1, "reread": true}, "seed": 2, "test_acc": 0.8652126849216213, "dev_acc": 0.866775790482274, "best_epoch": 78, "epochs_run": 80, "seconds": 416.3301692008972, "params": 1867104}

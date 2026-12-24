@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "de_gsd", "name": "full", "cfg": {"kind": "full"}, "seed": 1, "test_acc": 0.8706938379427462, "dev_acc": 0.8930288461538461, "best_epoch": 49, "epochs_run": 60, "seconds": 192.38215970993042, "params": 1937796}

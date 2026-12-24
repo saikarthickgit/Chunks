@@ -1,0 +1,1 @@
+{"name": "tf_L256o0_d0q1", "cfg": {"kind": "block", "L": 256, "o": 0, "d": 0, "q": 1, "enc": "tf", "lr": 0.0005}, "seed": 0, "test_acc": 0.46092450947788494, "dev_acc": 0.5371462264150944, "best_epoch": 79, "epochs_run": 80, "seconds": 931.9904549121857}

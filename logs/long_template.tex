@@ -1,0 +1,493 @@
+% ACL 2027 submission. Built from FINDINGS.md (Bi_direction); every number is copied from a
+% generated report named there. Figures: ../make_figures.py -> figures/*.pdf (from saved results).
+\ifdefined\XeTeXrevision\else\pdfoutput=1\fi % pdflatex on Overleaf; xetex for local checks
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\definecolor{cA}{HTML}{4292C6}
+\definecolor{cB}{HTML}{31A354}
+\definecolor{cMsg}{HTML}{E6550D}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Takeaway.} #1}}\par\smallskip}
+\newcommand{\once}{\textsc{once}}
+\newcommand{\reread}{\textsc{re-read}}
+\newcommand{\Rx}[2]{#1\,$\times$\,#2}
+
+\title{Enough Bits, Wrong Message: What Chunked Encoders\\Learn to Send in One Exchange}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When an input is split into chunks that are encoded separately, structure that crosses the split
+must travel through messages. Holding the bits each chunk may send fixed, we ask what trained models do when
+they may send them only once. On two-party pointer chasing, one exchange that could carry the sender's whole lookup table
+does not learn to: with tables of 6 to 32 entries, every model trained on the task alone ends up answering mostly with the most common value in
+the table, whatever the question. The score this gives follows from the table size alone, with no fitted parameter,
+and matches within two points. Tables of four entries are always learned. More depth, unrounded messages, other
+message placement and four times the training do not remove the stall. The obstacle is finding the solution, not
+keeping it: a model taught to send its table keeps 90.6--94.0\% after the teaching loss is removed. On dependency parsing the
+stake is smaller. A BiLSTM that spreads 128 bits over four rounds makes 0.6--1.3 points fewer errors on
+arcs that cross chunks than one that sends them once and re-reads them; for a transformer, RoBERTa and XLM-R most of the
+apparent gain of rounds disappears once the receiver re-reads.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Many systems read an input in pieces: long documents are split into segments, models are sharded
+across devices, and multi-agent LLM pipelines give each reader one chunk. Structure that crosses a
+split must then travel through messages, and the designer chooses two things: \emph{how much} each
+piece may send and \emph{how often} the pieces exchange. Prior work shows that repeated exchange
+helps \citep{sukhbaatar2016commnet,das2019tarmac}, but it varies rounds and message size together
+with computation, so it cannot say which one matters.
+
+Theory says when a single exchange must be wide \citep{nisan1993rounds}; it does not say what a trained network
+does when a single exchange \emph{is} wide enough. That is our main question.
+
+We separate the two choices. Each chunk gets a fixed budget of $B$ sign bits. A model with $R$ rounds sends
+$B/R$ bits after each of $R$ encoder passes; the \once{} control runs the same $R$ passes but sends all
+$B$ bits after the first; the \Rx{R}{0} control runs the same passes and sends nothing
+(Figure~\ref{fig:setup}). Differences between $R$ rounds and \once{} are then not due to how many bits are sent or how many
+encoder passes follow. They could still come from the receiver, which reads once in \once{} and after every pass
+with rounds. Our main control, \reread{}, therefore sends all $B$ bits after the first pass and reads those same bits
+again after every pass.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  blk/.style={draw, rounded corners=2pt, minimum width=19mm, minimum height=6mm, font=\small, inner sep=2pt},
+  msg/.style={-{Latex[length=2mm]}, cMsg, line width=1pt},
+  nomsg/.style={gray, dashed, line width=0.6pt},
+  lab/.style={font=\small\bfseries},
+  every node/.style={font=\small}]
+\def\dy{1.35}
+% (a) R rounds
+\node[lab] at (1.7,3.3) {(a) $R$ rounds: $B/R$ bits after every pass};
+\foreach \r [count=\i from 0] in {1,2,3} {
+  \node[blk, fill=cA!20] (a\r) at (0,2.2-\dy*\i) {chunk A, pass \r};
+  \node[blk, fill=cB!20] (b\r) at (3.4,2.2-\dy*\i) {chunk B, pass \r};
+  \draw[msg] ([yshift=-1.3mm]a\r.east) -- ([yshift=-1.3mm]b\r.west);
+  \draw[msg] ([yshift=1.3mm]b\r.west) -- ([yshift=1.3mm]a\r.east);
+  \node[cMsg, font=\footnotesize] at (1.7,2.2-\dy*\i+0.5) {$B/R$ bits each way};
+}
+\foreach \r/\s in {1/2,2/3} { \draw[-{Latex[length=1.5mm]}] (a\r) -- (a\s); \draw[-{Latex[length=1.5mm]}] (b\r) -- (b\s); }
+% (b) once
+\begin{scope}[xshift=6.4cm]
+\node[lab] at (1.7,3.3) {(b) \once{}: all $B$ bits after pass 1};
+\foreach \r [count=\i from 0] in {1,2,3} {
+  \node[blk, fill=cA!20] (oa\r) at (0,2.2-\dy*\i) {chunk A, pass \r};
+  \node[blk, fill=cB!20] (ob\r) at (3.4,2.2-\dy*\i) {chunk B, pass \r};
+}
+\foreach \r/\s in {1/2,2/3} { \draw[-{Latex[length=1.5mm]}] (oa\r) -- (oa\s); \draw[-{Latex[length=1.5mm]}] (ob\r) -- (ob\s); }
+\draw[msg] ([yshift=-1.3mm]oa1.east) -- ([yshift=-1.3mm]ob1.west);
+\draw[msg] ([yshift=1.3mm]ob1.west) -- ([yshift=1.3mm]oa1.east);
+\node[cMsg, font=\footnotesize] at (1.7,2.7) {$B$ bits each way};
+\foreach \r in {2,3} { \draw[nomsg] (oa\r.east) -- (ob\r.west); \node[gray, font=\footnotesize, fill=white, inner sep=1pt] at ($(oa\r.east)!0.5!(ob\r.west)$) {nothing}; }
+\end{scope}
+% (c) full
+\begin{scope}[xshift=12.9cm]
+\node[lab] at (1.0,3.3) {(c) no cut};
+\node[draw, rounded corners=2pt, fill=gray!15, minimum width=26mm, minimum height=29mm, align=center] at (1.0,0.85)
+  {one model\\reads A and B\\together\\[2pt]depth $d$};
+\end{scope}
+\end{tikzpicture}}
+\caption{The three model families. (a) Each chunk is encoded separately (shared weights); after
+each of $R$ passes it sends $B/R$ sign bits to the other chunk. (b) The \once{} control has the same
+passes and the same $B$ bits, all sent after pass 1; \reread{} (not shown) also reads them again after every pass. (c) A single model over the whole input.
+(a) vs (b) fixes bits and depth; (a) vs (c)
+contrasts rounds across a cut with depth inside one model.}
+\label{fig:setup}
+\end{figure*}
+
+\paragraph{Contributions.}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{The stall.} On two-party pointer chasing, one-exchange models trained on the task alone answer with the most common value
+of the sender's table. The score of that answer, computed from the table size alone, predicts theirs at every size from 6 to 32
+(\S\ref{sec:stall}).
+\item \textbf{Finding, not keeping.} What matters is how much of the table training asks for; more bits, more depth before
+sending and no rounding do not help. A model taught to send its table keeps the solution without the teaching loss (\S\ref{sec:taught}).
+\item On dependency parsing with a BiLSTM, rounds beat one exchange at matched bits, passes and reads, in two
+languages. With a transformer, RoBERTa and XLM-R, most of the apparent gain is the receiver reading
+again (\S\ref{sec:parsing}).
+\item At a fixed number of rounds, the bit budget barely matters: 64, 128 and 256 bits per chunk
+give nearly the same error, in two languages and with two encoders (\S\ref{sec:budget}).
+\end{enumerate}
+
+%======================================================================
+\section{Setup}
+\label{sec:setup}
+%======================================================================
+
+\paragraph{Chunked encoders.} The input is split into chunks of $L$ words. One encoder (shared
+weights) runs inside each chunk with no access to other chunks. After pass $r$, a chunk compresses its
+states into $b$ sign bits (a linear map followed by $\mathrm{sign}$, trained with the
+straight-through estimator; \citealp{bengio2013estimating}). Every other chunk reads these bits
+through an attention receiver and adds the result to its states before the next pass. We use three
+encoders: a BiLSTM (one pass = one BiLSTM layer), an 8-layer transformer trained from scratch (a
+message after every $8/R$ layers, so rounds add no depth), and RoBERTa-base
+\citep{liu2019roberta} fine-tuned with attention restricted to the chunk (a message after every
+$12/R$ layers; XLM-R for German, \citealp{conneau2020unsupervised}).
+
+\paragraph{Budget and controls.} Each chunk sends $B$ bits in total. \Rx{R}{B/R} sends $B/R$ after
+each of $R$ passes; \once{} sends $B$ after pass~1 of the same $R$ passes; \Rx{R}{0} sends nothing.
+\reread{} sends the same $B$ bits as \once{}, but its receiver attends to them after every pass, with its own weights
+per pass, exactly as the round models do. It is the main control: what separates it from \Rx{R}{B/R} is only what a
+sender can say after it has heard something. We report the gain of rounds as the error of a control minus
+the error of \Rx{R}{B/R}; positive means rounds help.
+
+\paragraph{Parsing task and metric.} Unlabeled dependency parsing as head selection
+\citep{zhang2017dependency} on Universal Dependencies \citep{nivre2020universal}: English EWT, English
+GUM and German GSD. We report error on \emph{crossing arcs}, whose head and dependent lie in different
+chunks, since only these need communication. The standard decoder compares word states across chunks
+without a bit limit; a \emph{budget-limited decoder} scores a head in another chunk only from that
+chunk's messages, its slot and the chunk index, so the whole parse respects the budget.
+We use 5 seeds (3 for XLM-R and for the budget sweep) and report 95\% intervals over seeds (Welch)
+unless stated.
+
+%======================================================================
+\section{Pointer chasing: one exchange stalls}
+\label{sec:pointer}
+%======================================================================
+
+We start with a task where we know what each message has to contain. Pointer chasing is the
+classic task where communication complexity separates rounds from bits
+\citep{nisan1993rounds}.
+
+\paragraph{Task.} Two chunks. A holds a function $f_A:[n]\to[n]$ (token $i$ has value $f_A(i)$), a
+start $v_0$ and a hop count $k$; B holds $f_B$. The chain alternates,
+$v_1=f_A(v_0)$, $v_2=f_B(v_1)$, $v_3=f_A(v_2)$, \dots, and the answer $v_k$ is read from A's first
+token only. We use $n=16$, so a pointer is 4 bits and a whole table 64 bits; chance is 6.2\%.
+
+\paragraph{What theory predicts.} Two protocols exist. \emph{Pointer passing}: in round $j$ the side
+that owns the next function sends the current pointer, $\log_2 n$ bits; this needs $R\ge k$ rounds.
+\emph{Table sending}: one side sends its whole table ($n\log_2 n=64$ bits) in one exchange, after which
+A can finish any $k$ locally. With fewer than $k$ rounds, about $n$ bits are unavoidable
+\citep{nisan1993rounds,mao2025gadgetless}. So a single exchange \emph{can} solve every $k$ if it carries
+at least 64 bits. Inside one model with no cut, \citet{sanford2024transformers} show that depth
+$O(\log k)$ suffices by pointer doubling.
+
+\paragraph{Models.} An 8-layer transformer ($d=128$) runs in each chunk in $R$ blocks of $8/R$
+layers; after each block, each chunk's first token sends $b$ sign bits. Controls as before:
+\once{} (all $R\cdot b$ bits after block 1) and no bits. The \emph{full} model reads both tables at
+depth 2, 3, 4 or 8. Hops $k=1$--6 are mixed with a curriculum that adds $k+1$ once dev accuracy at
+the current largest $k$ reaches 90\%; 30k steps; 5 seeds for the 8-bit round models, \once{} at 64 and
+256 bits and the depth-3 model, 2 seeds otherwise.
+
+\subsection{With rounds, one hop per round}
+
+\citet{xie2026looped} report that transformers looping over a frozen cache follow one hop per loop. Our two-party models agree. Figure~\ref{fig:pointer}a: at 4 bits per round,
+2 rounds reach $k=2$, 4 rounds $k=3$ and 8 rounds $k=5$. The same 32 bits sent once fail at
+every $k\ge2$, as does sending nothing. Figure~\ref{fig:pointer}b: the full model at depth 3
+already solves $k=6$ (99.1\%). Going from 3 to 6 hops costs the full model one layer and the chunked
+model four rounds.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/pointer_n16.pdf}
+\caption{Pointer chasing, $n=16$, test accuracy against hops $k$ (mean of 2 seeds, 5 for depth 3; band = min--max).
+(a) Two chunks: the hops reached grow with rounds; the same bits in one exchange and no bits fail.
+(b) One model over both tables: depth 3 suffices for $k=6$.}
+\label{fig:pointer}
+\end{figure*}
+
+\paragraph{Wider messages fix the last hop, never an extra one.} At 4 bits the models fall short
+at the last hop that $R\ge k$ allows (e.g.\ 4 rounds reach only 19.0\% at $k=4$). With 8 bits per round they reach it exactly: 2 rounds solve $k=2$ (100.0), 4
+rounds $k=4$ (99.4) and 8 rounds $k=6$ on 4 of 5 seeds (98.7--99.5; the fifth stays at 33.5). Beyond
+that, width buys nothing: 4 rounds fail $k=5$ at 8, 16 and 32 bits per round (30.1, 32.4, 33.6), and 2 rounds fail $k=3$ even at 64 bits per round
+(24.8), where a whole table fits in one message.
+
+\subsection{One exchange answers with the most common value}
+\label{sec:stall}
+
+Figure~\ref{fig:tradeoff} sweeps the total bits. One exchange of 16 to 256 bits stays at or below 19.3\% at $k=2$, although 64 bits suffice in principle. Six runs of 100k steps at 64--256 bits end below 20\%, and feeding the message in again after each of the 8 blocks leaves all six runs at or below 19.5\%. The near-constant score has a simple source.
+
+The runs in this subsection send twice the table size in bits (128 at $n=16$).
+
+\paragraph{The stall and its score.} If the answer cannot depend on the question, the best answer is the most common value of $f_B$.
+For a model that always gives it, accuracy at $k=2$ is $E[\max_v c_v]/n$, where $c_v$ counts how often $v$ appears among $n$ uniform
+draws. Figure~\ref{fig:stall}a compares this with trained models, five seeds per size. At $n=6$, 7, 8 and 16 the
+means are 39.4, 35.7, 32.1 and 18.8 against predicted 40.1, 35.8, 32.5 and 19.2; @N32@. The answers agree too: from $n=6$ to 8 at least 98\%
+of them are a most common value of $f_B$, 91--92\% at $n=16$ and @M32@ at $n=32$, and few change
+when only the question changes (@S32@).
+
+\paragraph{Where it starts.} At $n=4$ all five seeds solve the task (100.0). At $n=5$ two solve it, late in training,
+one is caught partway (83.0) and two stall. From $n=6$ none escapes. Four times the training changes nothing: 38.6 and 38.9 at $n=6$,
+@L16@ at $n=16$. We had predicted an escape at $n=6$, so this rules out neither much longer training nor other optimisers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/stall.pdf}
+\caption{One exchange, two hops; each dot is one seed. (a) Accuracy against table size, with the score of always answering the sender's most
+common value. (b) Changes at $n=16$; line: the same prediction. \emph{Taught, then not} uses a loss on the table, removed during training, and 256 bits.}
+\label{fig:stall}
+\end{figure*}
+
+\paragraph{What does not cause it.} At $n=16$ we changed how the model sends, reads and trains (Figure~\ref{fig:stall}b): no rounding of the message,
+four layers before sending, the message given to every receiver token, 16 questions per table. All stay
+at 17.3--20.3\% (2 seeds each). So do 64--256 bits after 100k steps, and re-reading. Extra rounds that fade out during
+training lead partway (31.0--34.8, 5 seeds).
+
+\paragraph{What does.} Keep the 16-entry table and the 128 bits, but ask only about the first $m$ entries, whose values also lie in the first $m$. With $m=4$, both seeds
+solve it (100.0). With $m=8$, four of five seeds stall (30.9--33.0) and one reaches 68.2. The table and channel are the same, so
+the stall depends on how much of the table training asks for (entries and values change together here). Growing $m$ one at a time from 4 gets
+all five seeds to 89.2--92.4\% at $m=8$ (best check), but growth stops at $m=8$--10 of 16, so this is not a cure.
+
+A likely reading is that sending one more entry pays only once the receiver can look it up, and looking it up pays only once it is
+sent, while the most common value pays at once. We have not tested this account directly.
+
+\subsection{The solution can be taught, and then stays}
+\label{sec:taught}
+
+Is the table protocol unrepresentable, or just not found? We add a loss that asks the single message to encode every entry of the
+sender's table. Taught this way for 100k steps, one exchange reaches 95.5\% at $k=4$ with 128 bits and 98.2\% with 256,
+close to 4 rounds of 8 bits (99.4), and 94.5 and 96.9 at $k=5$; at $k=6$ one of two seeds solves the task at
+each width. With 64 bits, exactly the table, it is unstable (44.0 at $k=4$, seeds 6.5 and 81.6). Rounds remain cheaper:
+8 rounds of 8 bits bring $k=6$ into training by step 8,000 on every seed with no extra loss, the taught
+models at 128 and 256 bits after 37,000--94,000 steps.
+
+\paragraph{The loss can be removed.} At 256 bits we switch the table loss off for good once dev accuracy at $k=2$ reaches 90\%, which happens at
+steps 14,500--16,500. After the remaining 13,500--15,500 steps on the task loss alone, all five seeds are still at 90.6--94.0\%. The solution is
+therefore stable under the training signal that does not find it. We tested removal at $k=2$ and 256 bits only.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/tradeoff.pdf}
+\caption{Accuracy against total bits per chunk at $k$ = 2, 3, 4 hops (band = seed range). Rounds (blue)
+succeed with few bits once $R\ge k$; one exchange (orange) fails even past the whole-table size
+(dashed line, 64 bits) unless a loss teaches it to send the table, and then needs
+128 bits. One-exchange points from 64 bits up, with and without that loss, are trained for 100k steps
+(2 seeds); all others for 30k.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\takeaway{One wide exchange, trained on the task alone, settles on the most common value of the sender's table, at a score known in
+advance. It can be taught to send the table, and the solution then survives without the teaching loss.}
+
+%======================================================================
+\section{When rounds beat one exchange of the same bits}
+\label{sec:parsing}
+%======================================================================
+
+Table~\ref{tab:rounds} shows crossing-arc error for 128 bits per chunk. For the BiLSTM the best
+split is \Rx{4}{32} at every chunk size; at chunks of 2 words, four rounds close most of the gap to
+the full BiLSTM (13.7 vs 12.4), while 128 bits in one round leave 17.5. The transformer keeps
+improving up to 8 rounds at small chunks. More rounds also mean more reads, so this table alone does not show
+that timing matters.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+encoder & $L$ & \Rx{1}{128} & \Rx{2}{64} & \Rx{4}{32} & \Rx{8}{16} & full \\
+\midrule
+\multirow{2}{*}{BiLSTM}      & 2 & 17.5 & 14.4 & \textbf{13.7} & 15.2 & 12.4 \\
+                             & 4 & 19.2 & 17.3 & \textbf{16.5} & 18.3 & 14.8 \\
+\multirow{2}{*}{Transformer} & 2 & 18.4 & 16.9 & 16.0 & \textbf{15.5} & 12.6 \\
+                             & 4 & 20.3 & 19.2 & \textbf{18.9} & \textbf{18.9} & 15.1 \\
+\multirow{2}{*}{RoBERTa}     & 2 & 18.1 & 17.1 & \textbf{14.0} & -- & 5.5 \\
+                             & 4 & 16.3 & 15.2 & \textbf{14.3} & -- & 6.3 \\
+\bottomrule
+\end{tabular}
+\caption{Crossing-arc error (\%, lower is better), UD English EWT, 128 bits per chunk split into
+$R$ rounds; $L$ = words per chunk; \emph{full} = one model over the whole sentence. RoBERTa's 12
+layers do not split into 8 rounds.}
+\label{tab:rounds}
+\end{table}
+
+\paragraph{BiLSTM: the gain is from timing.} Table~\ref{tab:interaction} compares \Rx{4}{32} with both
+controls. Four rounds beat \reread{} in all six BiLSTM settings: on EWT at chunks of 2 and 4 words, on GUM, on
+German GSD, and most under the budget-limited decoder (+3.6 at chunks of 2), where nothing but the 128 bits
+crosses. The gain over \once{} nearly vanishes when every model is trained and tested with another
+sentence's messages (+0.3 [$-$0.1, +0.7] at chunks of 2, $-$0.2 [$-$0.6, +0.1] at 4), so it needs information about
+the sentence. On an edge-existence task the gain over \once{} is +1.5 [+1.3, +1.7] (chunks of 2, sentence
+bootstrap); \reread{} was not run there.
+
+\paragraph{Transformers: mostly re-reading.} Against \once{}, rounds help the transformer and the pretrained
+encoders at least as much as the BiLSTM. Reading the same 128 bits after every block closes most of that gap. At
+chunks of 2 the transformer's \reread{} reaches 15.8 against 16.0 for \Rx{4}{32}. We had predicted, before
+running, that a gain of about +1.5 would survive; it did not. At $R=8$ the gain is +0.4 [$-$0.3, +1.0] at chunks of 2 and
++0.6 [+0.2, +1.1] at chunks of 4, the only one of eight transformer and pretrained cells whose interval is above zero. For
+RoBERTa and XLM-R all four estimates favour rounds (+0.6 to +1.2), but none is separated from zero with 3 to 5
+seeds. We therefore claim no gain there, and cannot rule out a small one.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{$L=2$} & \multicolumn{2}{c}{$L=4$} \\
+gain of \Rx{4}{32} over: & \once{} & \reread{} & \once{} & \reread{} \\
+\midrule
+BiLSTM               & +1.5 & +1.3 [+0.6, +2.0] & +1.0 & +0.9 [+0.4, +1.4] \\
+\quad GUM            & +1.4 & +0.6 [+0.1, +1.1] & -- & -- \\
+\quad German GSD     & +1.8 & +1.1 [+0.5, +1.7] & -- & -- \\
+\quad budget-lim.\ decoder & +4.5 & +3.6 [+3.2, +3.9] & +2.1 & +1.8 [+1.2, +2.4] \\
+\midrule
+Transformer          & +2.1 & $-$0.3 [$-$0.7, +0.2] & +1.5 & +0.4 [$-$0.1, +0.8] \\
+RoBERTa              & +3.3 & +1.2 [$-$0.1, +2.5] & +2.2 & +0.6 [$-$0.2, +1.4] \\
+XLM-R, German        & +2.2 & +0.9 [$-$0.3, +2.0] & +2.4 & +0.6 [$-$0.2, +1.3] \\
+\bottomrule
+\end{tabular}}
+\caption{Gain of \Rx{4}{32} in crossing-arc error (points; positive = rounds help) over one exchange read once and over
+one read after every pass, with 95\% seed-level intervals; EWT unless named; 5 seeds, 3 for XLM-R. All seeds are included. One
+RoBERTa \once{} seed ignored its channel; without that seed in either arm the gain over \once{} at $L=2$ is
++2.2 [+1.2, +3.2]. No \reread{} seed did this.}
+\label{tab:interaction}
+\end{table}
+
+\paragraph{Rounds against width with floats.} For the BiLSTM, with TarMAC-style float messages
+\citep{das2019tarmac} and the same passes, 128 sign bits over four rounds beat 128 float32 numbers
+(4,096 bits) sent and read in one round by +3.1 [+2.6, +3.6] points at chunks of 2, and come within 0.4
+[+0.1, +0.7] of four rounds of 128 floats, 128 times the bits. With floats, \Rx{4}{32} and
+\Rx{4}{128} are equal (13.2 vs 13.3).
+
+\paragraph{Compute and latency.} For the BiLSTM, forward FLOPs at $R=4$ are 1.01 times those of \once{} with rounds and
+1.02 with \reread{}, although a rounds training step takes 1.34 times as long as \once{} because per-round message
+kernels run in sequence. For the transformer (chunks of 2) they are 1.20 and 1.26 at $R=4$, and 1.54 and 1.67 at $R=8$, so
+\reread{} has at least the compute of the rounds it is compared with. Across devices, $R$ rounds need $R$ synchronisation barriers and \reread{}
+needs one; that latency was not measured. For transformers, re-reading one message is therefore the cheaper first choice.
+
+\takeaway{With bits, passes and reads matched, rounds lower crossing-arc error for the BiLSTM in every setting
+tested. For transformers, most of the apparent gain is the receiver reading again.}
+
+%======================================================================
+\section{At a fixed number of rounds, the budget barely matters}
+\label{sec:budget}
+%======================================================================
+
+If rounds help because each round carries a fixed useful amount, the best $R$ should grow with the
+budget. We wrote down that prediction before running ($R\approx B/32$: 2, 4, 8 for $B$ = 64, 128,
+256) and varied $B$ and $R$ jointly (3 seeds).
+
+The prediction fails, and the reason is more interesting than the prediction
+(Figure~\ref{fig:budget}). At fixed $R$ the budget hardly moves the error: on English EWT with chunks
+of 2, $R=1$ gives 17.6 / 17.7 / 17.7 and $R=2$ gives 14.4 / 14.3 / 14.3 for $B$ = 64 / 128 / 256.
+Quadrupling the bits in one round changes nothing, while going from 1 to 4 rounds at 64 bits lowers
+error from 17.6 to 13.9. For the BiLSTM the best $R$ is 4 at every budget, chunk size and language;
+$R=8$ is worse (e.g.\ +1.8 [+0.3, +3.2] at 64 bits, EWT, chunks of 2).
+
+The flatness replicates on German GSD (chunks of 2, $R=4$: 16.1 / 15.7 / 15.8) and with the
+transformer (EWT, $R=8$: 15.9 / 15.7 / 15.3). The best $R$ does not: for the transformer, $R=4$ and
+$R=8$ are not separated (15.3 vs 15.3 at 256 bits), so we do not claim a universal best $R$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/budget_flat.pdf}
+\caption{Crossing-arc error against rounds $R$ for three total budgets (BiLSTM, EWT, 3 seeds). The
+three budget curves nearly coincide: at fixed $R$, bits barely move the error. Dotted: the same passes with no
+messages.}
+\label{fig:budget}
+\end{figure*}
+
+\takeaway{Across two languages and two encoders, crossing-arc error changes with the number of rounds and barely with the
+bit budget, from 64 to 256 bits per chunk. For the transformer, a large part of what more rounds bring is more reads.}
+
+%======================================================================
+\section{What the rounds carry}
+\label{sec:analysis}
+%======================================================================
+
+Linear probes on a chunk's bits (BiLSTM, chunks of 2, \Rx{4}{32}) show that rounds specialise. Round
+1 carries word content (UPOS of the chunk's first word: 0.788 accuracy, majority 0.161), and later
+rounds carry structure: AUC for ``has a word whose head is outside'' rises from 0.801 to 0.889 and
+for ``holds the root'' from 0.770 to 0.892 between rounds 1 and 4. The same 128 bits carry more
+structure over four rounds than sent once (outside head 0.925 vs 0.866, root 0.915 vs 0.836).
+Later rounds are replies: when a chunk receives another sentence's messages, 0.0\% of its round-1
+bits change, against 8.6 / 18.1 / 24.4\% of its round 2--4 bits.
+
+%======================================================================
+\section{Related work}
+%======================================================================
+
+\paragraph{Learned communication.} CommNet \citep{sukhbaatar2016commnet}, DIAL
+\citep{foerster2016learning}, IC3Net \citep{singh2019learning} and TarMAC \citep{das2019tarmac} learn
+multi-round messages between agents; TarMAC reports that more rounds beat larger messages, with float
+messages and without matching bits or computation. We give the matched version and show it on
+language. \citet{chauhan2026emergence} argue, in multi-agent control, that learned protocols fail by
+discovery rather than bandwidth. We say what the failed protocol is and predict its score. \citet{chu2026agents} compare one-shot and
+query--reply messages between prompted LLMs, and \citet{yang2026fewer} compare equal-bit schedules on a one-way link.
+
+\paragraph{Solutions training misses.} \citet{boesch2026anatomy} report associative recall that fails in recurrent models, at chance rather
+than at the most common value, and fix it with a curriculum. Fading out intermediate steps or messages is also known
+\citep{li2023tacit,tsilivis2026internalization}. We found no earlier report of a one-exchange model settling on the most common value of the
+sender's table, though our search was not exhaustive.
+
+\paragraph{Segments and bottlenecks.} Block-recurrent and memory-token transformers
+\citep{hutchins2022block,bulatov2022recurrent}, attention bottlenecks \citep{nagrani2021attention} and
+local-global attention \citep{ainslie2020etc,beltagy2020longformer,zaheer2020bigbird} pass
+information between segments without a measured budget. Our untuned bottleneck-token adaptation did
+not help (Appendix~\ref{app:extra}).
+
+\paragraph{Rounds in theory.} Pointer chasing separates rounds from communication
+\citep{nisan1993rounds,mao2025gadgetless}. \citet{sanford2024transformers} relate transformer depth
+to rounds of parallel computation and show $O(\log k)$ depth for $k$-hop induction heads; their layers
+exchange numbers between all tokens, with no cut. \citet{xie2026looped} prove and observe one hop per loop for transformers that loop over a frozen cache; they do not vary
+message width at a fixed budget. We put a bit cut between two parties and find the
+linear round dependence the two-party bound predicts, alongside their logarithmic depth inside one
+model.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+
+A channel wide enough for the answer is not enough: trained end to end, one exchange settles on the most common value of the sender's
+table, at a score that can be computed in advance. That score is a cheap diagnostic: a one-shot
+message model that sits on it is ignoring the question. Teaching the message its content helps, and can then stop. On parsing, letting
+the receiver re-read is the first thing to try, before paying for more exchanges.
+
+\section*{Limitations}
+Models are small (BiLSTM, an 8-layer transformer, RoBERTa-base); we have not tested chunk readers built
+on large pretrained language models. The \reread{} intervals for pretrained encoders rest on 3 to 5 seeds and
+cannot rule out gains of 1 to 2 points. Edge existence, float messages and coreference use \once{} or a single round as the control. The stall is shown on one synthetic task, one architecture and size, and training up to 120k steps; removal of the table loss was tested at 256 bits
+only, and the loss is supervision the round models never get. @E12@
+At the start of training only 41\% ($L=2$) and 34\% ($L=4$) of RoBERTa's message bits take each value on more than a tenth of chunks, so those models may
+use fewer than 128 effective bits. 
+The best number of
+rounds on parsing is 4 for the BiLSTM but not separated from 8 for the transformer. The standard
+parsing decoder compares word states across chunks without a bit limit; the budget-limited decoder
+removes this, at chunks of 2 and 4 words only. The effect is small at chunks of 8 and 16 words, and
+on long-document coreference messages did not help at all (Appendix~\ref{app:extra}). Number of chunk
+crossings on a word's head path, the parsing analogue of hops, does not predict which arcs need more
+rounds once tree depth is controlled. Related work was checked mainly from abstracts.
+
+\bibliography{custom}
+
+\appendix
+\section{Further results}
+\label{app:extra}
+
+\paragraph{Long documents.} Antecedent selection on GUM with gold mentions, whole documents
+(median 937 words), chunks of 64 words, 128 bits per chunk. Messages do not help (error on
+anaphors whose antecedent is in another chunk: 54.0 with no messages, 56.8 with \Rx{1}{128}), and
+rounds add nothing beyond depth (interaction $-$0.4 [$-$1.4, +0.6]).
+
+\paragraph{Bottleneck tokens.} Our adaptation of attention bottlenecks to chunks
+\citep{nagrani2021attention} reaches 21.8 crossing-arc error at chunks of 2 (vs 21.6 with no
+messages, and 14.0 for \Rx{4}{32} with RoBERTa); it is untuned, so this is not evidence against
+iterative methods.
+
+@TABLE@
+
+\paragraph{Pointer chasing at $n=32$ with rounds.} With $k\le4$, rounds learn $k\le3$ and \once{} fails at every
+$k\ge2$; $k=4$ was not learned without an auxiliary loss, which motivated the $n=16$ setting above.
+
+\end{document}

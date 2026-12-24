@@ -1,0 +1,1 @@
+{"task": "upos", "treebank": "en_ewt", "name": "L2o0_d128q1_R8once", "cfg": {"kind": "block", "L": 2, "o": 0, "d": 128, "q": 1, "R": 8, "once": true}, "seed": 4, "test_acc": 0.9084713145972818, "dev_acc": 0.9045033535611625, "best_epoch": 72, "epochs_run": 80, "seconds": 456.58081126213074, "params": 4523746}

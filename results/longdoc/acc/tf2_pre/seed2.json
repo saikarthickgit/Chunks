@@ -1,0 +1,1 @@
+{"model": "tf2_pre", "seed": 2, "test_acc": 0.84184, "dev_acc": 0.846, "best_epoch": 4, "train_seconds": 70.09273910522461, "epochs": 5, "params": 5093106}

@@ -1,0 +1,1 @@
+{"model": "meet_k4", "seed": 1, "test_acc": 0.86868, "dev_acc": 0.8684, "best_epoch": 2, "train_seconds": 83.22499418258667, "epochs": 5, "params": 4549618}

@@ -1,0 +1,1 @@
+{"name": "L64o0_d128q1_R4once", "cfg": {"kind": "block", "L": 64, "o": 0, "d": 128, "q": 1, "R": 4, "once": true}, "seed": 1, "test_acc": 0.5477219820419023, "dev_acc": 0.6028891509433962, "best_epoch": 40, "epochs_run": 51, "seconds": 617.7126233577728}

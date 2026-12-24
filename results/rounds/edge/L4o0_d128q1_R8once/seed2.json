@@ -1,0 +1,1 @@
+{"task": "edge", "treebank": "en_ewt", "name": "L4o0_d128q1_R8once", "cfg": {"kind": "block", "L": 4, "o": 0, "d": 128, "q": 1, "R": 8, "once": true}, "seed": 2, "test_acc": 0.9206124184859654, "dev_acc": 0.9255942054129077, "best_epoch": 79, "epochs_run": 80, "seconds": 523.3105936050415, "params": 4777425}

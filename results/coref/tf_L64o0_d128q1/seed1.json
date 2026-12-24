@@ -1,0 +1,1 @@
+{"name": "tf_L64o0_d128q1", "cfg": {"kind": "block", "L": 64, "o": 0, "d": 128, "q": 1, "enc": "tf", "lr": 0.0005}, "seed": 1, "test_acc": 0.47921516461589625, "dev_acc": 0.551002358490566, "best_epoch": 71, "epochs_run": 80, "seconds": 1114.926924943924}

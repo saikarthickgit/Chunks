@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "de_gsd", "name": "pt_full", "cfg": {"kind": "full", "enc": "pt"}, "seed": 1, "plm": "xlm-roberta-base", "test_acc": 0.8966521106259098, "dev_acc": 0.916025641025641, "best_epoch": 14, "epochs_run": 15, "seconds": 510.99477529525757}

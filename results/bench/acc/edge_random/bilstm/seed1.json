@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "bilstm", "seed": 1, "test_acc": 0.9497995468014642, "dev_acc": 0.9508427574851597, "best_epoch": 5, "epochs": 8, "train_seconds": 31.394211292266846}

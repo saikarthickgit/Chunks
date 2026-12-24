@@ -1,0 +1,1 @@
+{"task": "index8", "kind": "cont", "size": 4, "seed": 2, "test_acc": 0.995, "dev_acc": 0.9963333333333333, "train_acc": 0.997, "best_epoch": 19, "epochs_run": 20}

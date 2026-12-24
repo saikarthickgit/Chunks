@@ -1,0 +1,1 @@
+{"task": "uas", "name": "L4o0_d16q2", "cfg": {"kind": "block", "L": 4, "o": 0, "d": 16, "q": 2, "exp": 1}, "seed": 2, "test_acc": 0.8658541474562002, "dev_acc": 0.8690514212711594, "best_epoch": 74, "epochs_run": 80, "seconds": 469.25527334213257, "params": 1406304}

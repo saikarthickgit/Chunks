@@ -1,0 +1,1 @@
+{"task": "upos", "model": "fwd2_seam", "seed": 2, "test_acc": 0.872148498576755, "dev_acc": 0.869770041520281, "best_epoch": 6, "epochs": 8, "train_seconds": 18.91220998764038}

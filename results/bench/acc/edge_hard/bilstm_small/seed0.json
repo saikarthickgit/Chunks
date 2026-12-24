@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "bilstm_small", "seed": 0, "test_acc": 0.9196309786046106, "dev_acc": 0.9198039555863984, "best_epoch": 7, "epochs": 8, "train_seconds": 23.313751935958862}

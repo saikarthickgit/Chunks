@@ -1,0 +1,1 @@
+{"task": "uas", "name": "full", "cfg": {"kind": "full"}, "seed": 1, "test_acc": 0.8939181333440244, "dev_acc": 0.8924065793676141, "best_epoch": 59, "epochs_run": 70, "seconds": 253.95748925209045, "params": 1349296}

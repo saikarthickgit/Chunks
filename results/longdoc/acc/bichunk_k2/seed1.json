@@ -1,0 +1,1 @@
+{"model": "bichunk_k2", "seed": 1, "test_acc": 0.87732, "dev_acc": 0.8796, "best_epoch": 3, "train_seconds": 131.95049238204956, "epochs": 5, "params": 4615154}

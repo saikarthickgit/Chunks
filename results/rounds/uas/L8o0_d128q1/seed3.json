@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "en_ewt", "name": "L8o0_d128q1", "cfg": {"kind": "block", "L": 8, "o": 0, "d": 128, "q": 1}, "seed": 3, "test_acc": 0.8766387363188068, "dev_acc": 0.8759980836793356, "best_epoch": 49, "epochs_run": 60, "seconds": 1027.359254360199, "params": 1445840}

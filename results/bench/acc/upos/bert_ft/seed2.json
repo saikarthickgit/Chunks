@@ -1,0 +1,1 @@
+{"task": "upos", "model": "bert_ft", "seed": 2, "test_acc": 0.9730585735476888, "dev_acc": 0.9733312040881508, "best_epoch": 2, "epochs": 3, "train_seconds": 113.57195615768433}

@@ -1,0 +1,1 @@
+{"task": "nearest", "kind": "bits", "size": 6, "seed": 2, "test_acc": 0.9856, "dev_acc": 0.991, "train_acc": 0.9936, "best_epoch": 5, "epochs_run": 9}

@@ -1,0 +1,1 @@
+{"task": "upos", "model": "mingru1", "seed": 0, "test_acc": 0.9043018081225194, "dev_acc": 0.9005110188438199, "best_epoch": 7, "epochs": 8, "train_seconds": 14.423876762390137}

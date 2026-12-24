@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "mingru2", "seed": 1, "test_acc": 0.912782709210268, "dev_acc": 0.9143606870229007, "best_epoch": 5, "epochs": 8, "train_seconds": 20.554057836532593}

@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "fwd2_seam", "seed": 2, "test_acc": 0.8713005168916709, "dev_acc": 0.8731349757113116, "best_epoch": 7, "epochs": 8, "train_seconds": 20.659199953079224}

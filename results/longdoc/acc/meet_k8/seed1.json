@@ -1,0 +1,1 @@
+{"model": "meet_k8", "seed": 1, "test_acc": 0.85396, "dev_acc": 0.8532, "best_epoch": 3, "train_seconds": 113.60531282424927, "epochs": 5, "params": 5151730}

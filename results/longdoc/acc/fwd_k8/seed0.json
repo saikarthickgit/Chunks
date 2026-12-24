@@ -1,0 +1,1 @@
+{"model": "fwd_k8", "seed": 0, "test_acc": 0.8544, "dev_acc": 0.8508, "best_epoch": 1, "train_seconds": 112.89015865325928, "epochs": 5, "params": 5151730}

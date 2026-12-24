@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "split_seam_shared", "seed": 1, "test_acc": 0.9268345825344256, "dev_acc": 0.9261016508514234, "best_epoch": 6, "epochs": 8, "train_seconds": 17.16599678993225}

@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "bichunk_k2", "seed": 2, "test_acc": 0.9051929074611241, "dev_acc": 0.9063150589868147, "best_epoch": 7, "epochs": 8, "train_seconds": 44.27042889595032}

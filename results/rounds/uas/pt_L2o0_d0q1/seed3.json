@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "en_ewt", "name": "pt_L2o0_d0q1", "cfg": {"kind": "block", "L": 2, "o": 0, "d": 0, "q": 1, "enc": "pt"}, "seed": 3, "plm": "roberta-base", "test_acc": 0.809365353004851, "dev_acc": 0.8094059405940595, "best_epoch": 14, "epochs_run": 15, "seconds": 364.8307476043701}

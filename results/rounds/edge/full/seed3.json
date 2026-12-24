@@ -1,0 +1,1 @@
+{"task": "edge", "treebank": "en_ewt", "name": "full", "cfg": {"kind": "full"}, "seed": 3, "test_acc": 0.9488342675187019, "dev_acc": 0.9521816446911867, "best_epoch": 44, "epochs_run": 55, "seconds": 974.9667391777039, "params": 1414321}

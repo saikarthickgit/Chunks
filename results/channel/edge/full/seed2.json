@@ -1,0 +1,1 @@
+{"task": "edge", "name": "full", "cfg": {"kind": "full", "exp": 1}, "seed": 2, "test_acc": 0.9517785871627663, "dev_acc": 0.9530057251908397, "best_epoch": 72, "epochs_run": 80, "seconds": 402.783814907074, "params": 1414321}

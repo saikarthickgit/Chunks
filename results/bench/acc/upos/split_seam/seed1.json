@@ -1,0 +1,1 @@
+{"task": "upos", "model": "split_seam", "seed": 1, "test_acc": 0.8803271458926352, "dev_acc": 0.874720536569786, "best_epoch": 7, "epochs": 8, "train_seconds": 26.98302435874939}

@@ -1,0 +1,1 @@
+{"treebank": "en_ewt", "neg": "hard", "design": "full_small", "seed": 2, "dev_acc": 0.9207364677307426, "best_epoch": 5, "test_acc": 0.9163158927831454, "params": 1229489, "seconds": 28.23846983909607}

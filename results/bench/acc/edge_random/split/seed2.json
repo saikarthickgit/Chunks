@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "split", "seed": 2, "test_acc": 0.9077697402823776, "dev_acc": 0.9041552926903246, "best_epoch": 3, "epochs": 8, "train_seconds": 20.10424017906189}

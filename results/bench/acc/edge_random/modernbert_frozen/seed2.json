@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "modernbert_frozen", "seed": 2, "test_acc": 0.9094910231828481, "dev_acc": 0.9100914251050739, "best_epoch": 7, "epochs": 8, "train_seconds": 103.60133361816406}

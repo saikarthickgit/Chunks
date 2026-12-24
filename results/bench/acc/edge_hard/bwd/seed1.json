@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "bwd", "seed": 1, "test_acc": 0.8853242023074742, "dev_acc": 0.8882937196391395, "best_epoch": 4, "epochs": 8, "train_seconds": 16.09057307243347}

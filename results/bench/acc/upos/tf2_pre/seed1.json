@@ -1,0 +1,1 @@
+{"task": "upos", "model": "tf2_pre", "seed": 1, "test_acc": 0.8932365794010344, "dev_acc": 0.8898115618013415, "best_epoch": 7, "epochs": 8, "train_seconds": 14.708438634872437}

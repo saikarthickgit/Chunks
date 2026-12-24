@@ -1,0 +1,7 @@
+# Too large for git, or downloaded: see README.md
+data/
+results/**/*.npz
+results/**/*.pt
+logs/*.log
+__pycache__/
+.pytest_cache/

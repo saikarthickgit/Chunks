@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "split_overlap", "seed": 2, "test_acc": 0.8820309262611502, "dev_acc": 0.8826335877862596, "best_epoch": 7, "epochs": 8, "train_seconds": 20.904608726501465}

@@ -1,0 +1,1 @@
+{"task": "upos", "model": "fwd_last_win2", "seed": 2, "test_acc": 0.8990899250290663, "dev_acc": 0.8963190673906101, "best_epoch": 7, "epochs": 8, "train_seconds": 20.97631025314331}

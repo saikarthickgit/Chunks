@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "en_gum", "name": "L2o0_d0q1", "cfg": {"kind": "block", "L": 2, "o": 0, "d": 0, "q": 1}, "seed": 2, "test_acc": 0.779974144042704, "dev_acc": 0.7790610092894803, "best_epoch": 43, "epochs_run": 54, "seconds": 112.84866857528687, "params": 1256812}

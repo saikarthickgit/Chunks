@@ -1,0 +1,487 @@
+{
+ "parser": [
+  {
+   "name": "full",
+   "params": 1349296,
+   "gflops": 0.589553664,
+   "infer_ms": 0.7577599883079529,
+   "train_ms": 2.4597439765930176,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 1x0",
+   "params": 1358512,
+   "gflops": 0.600039424,
+   "infer_ms": 0.6492159962654114,
+   "train_ms": 2.2231040000915527,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 1x128",
+   "params": 1445840,
+   "gflops": 0.682123264,
+   "infer_ms": 0.8687040209770203,
+   "train_ms": 2.842560052871704,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 2x64",
+   "params": 1916016,
+   "gflops": 1.263198208,
+   "infer_ms": 1.4899200201034546,
+   "train_ms": 4.480000019073486,
+   "exchanges": 2,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 2 passes, 128 once",
+   "params": 1906640,
+   "gflops": 1.251893248,
+   "infer_ms": 1.2891520261764526,
+   "train_ms": 3.8667519092559814,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 2x0",
+   "params": 1753776,
+   "gflops": 1.088413696,
+   "infer_ms": 1.0543359518051147,
+   "train_ms": 3.1661438941955566,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 4x32",
+   "params": 2856368,
+   "gflops": 2.425348096,
+   "infer_ms": 2.7310080528259277,
+   "train_ms": 7.7066240310668945,
+   "exchanges": 4,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 4 passes, 128 once",
+   "params": 2828240,
+   "gflops": 2.391433216,
+   "infer_ms": 2.08076810836792,
+   "train_ms": 5.745664119720459,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 4x0",
+   "params": 2544304,
+   "gflops": 2.06516224,
+   "infer_ms": 1.8206720352172852,
+   "train_ms": 4.981760025024414,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 8x16",
+   "params": 4737072,
+   "gflops": 4.749647872,
+   "infer_ms": 5.183455944061279,
+   "train_ms": 14.088191986083984,
+   "exchanges": 8,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 8 passes, 128 once",
+   "params": 4671440,
+   "gflops": 4.670513152,
+   "infer_ms": 3.6313600540161133,
+   "train_ms": 9.426719665527344,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L2 8x0",
+   "params": 4125360,
+   "gflops": 4.018659328,
+   "infer_ms": 3.3450241088867188,
+   "train_ms": 8.630271911621094,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 1x0",
+   "params": 1358512,
+   "gflops": 0.600039424,
+   "infer_ms": 0.6727679967880249,
+   "train_ms": 2.254848003387451,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 1x128",
+   "params": 1445840,
+   "gflops": 0.667295744,
+   "infer_ms": 0.8724480271339417,
+   "train_ms": 2.8853440284729004,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 2x64",
+   "params": 1916016,
+   "gflops": 1.247961088,
+   "infer_ms": 1.5053759813308716,
+   "train_ms": 4.54860782623291,
+   "exchanges": 2,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 2 passes, 128 once",
+   "params": 1906640,
+   "gflops": 1.237065728,
+   "infer_ms": 1.3137919902801514,
+   "train_ms": 3.9384961128234863,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 2x0",
+   "params": 1753776,
+   "gflops": 1.088413696,
+   "infer_ms": 1.0761280059814453,
+   "train_ms": 3.2408320903778076,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 4x32",
+   "params": 2856368,
+   "gflops": 2.409291776,
+   "infer_ms": 2.764672040939331,
+   "train_ms": 7.845823764801025,
+   "exchanges": 4,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 4 passes, 128 once",
+   "params": 2828240,
+   "gflops": 2.376605696,
+   "infer_ms": 2.1244800090789795,
+   "train_ms": 5.882175922393799,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 4x0",
+   "params": 2544304,
+   "gflops": 2.06516224,
+   "infer_ms": 1.8688640594482422,
+   "train_ms": 5.121856212615967,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 8x16",
+   "params": 4737072,
+   "gflops": 4.731953152,
+   "infer_ms": 5.282815933227539,
+   "train_ms": 14.362624168395996,
+   "exchanges": 8,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 8 passes, 128 once",
+   "params": 4671440,
+   "gflops": 4.655685632,
+   "infer_ms": 3.724287986755371,
+   "train_ms": 9.670432090759277,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "L4 8x0",
+   "params": 4125360,
+   "gflops": 4.018659328,
+   "infer_ms": 3.4274239540100098,
+   "train_ms": 8.618720054626465,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_full",
+   "params": 5332400,
+   "gflops": 0.302465024,
+   "infer_ms": 1.2881280183792114,
+   "train_ms": 5.659264087677002,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 1x0",
+   "params": 5341616,
+   "gflops": 0.315899904,
+   "infer_ms": 1.3159359693527222,
+   "train_ms": 5.755680084228516,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 1x128",
+   "params": 5428944,
+   "gflops": 0.401260544,
+   "infer_ms": 1.5552959442138672,
+   "train_ms": 6.607872009277344,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 2x64",
+   "params": 5454960,
+   "gflops": 0.436813824,
+   "infer_ms": 1.8206720352172852,
+   "train_ms": 7.406591892242432,
+   "exchanges": 2,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 2 passes, 128 once",
+   "params": 5445584,
+   "gflops": 0.422232064,
+   "infer_ms": 1.610751986503601,
+   "train_ms": 6.768640041351318,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 4x32",
+   "params": 5506992,
+   "gflops": 0.507920384,
+   "infer_ms": 2.352895975112915,
+   "train_ms": 8.939231872558594,
+   "exchanges": 4,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 4 passes, 128 once",
+   "params": 5478864,
+   "gflops": 0.422232064,
+   "infer_ms": 1.6476800441741943,
+   "train_ms": 6.831103801727295,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 8x16",
+   "params": 5611056,
+   "gflops": 0.650133504,
+   "infer_ms": 3.3556480407714844,
+   "train_ms": 11.819999694824219,
+   "exchanges": 8,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L2 8 passes, 128 once",
+   "params": 5545424,
+   "gflops": 0.422232064,
+   "infer_ms": 1.7182719707489014,
+   "train_ms": 6.929408073425293,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 1x0",
+   "params": 5341616,
+   "gflops": 0.314261504,
+   "infer_ms": 1.3025280237197876,
+   "train_ms": 5.951488018035889,
+   "exchanges": 0,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 1x128",
+   "params": 5428944,
+   "gflops": 0.383156224,
+   "infer_ms": 1.5214719772338867,
+   "train_ms": 6.624256134033203,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 2x64",
+   "params": 5454960,
+   "gflops": 0.416661504,
+   "infer_ms": 1.8298879861831665,
+   "train_ms": 7.402495861053467,
+   "exchanges": 2,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 2 passes, 128 once",
+   "params": 5445584,
+   "gflops": 0.404127744,
+   "infer_ms": 1.61135995388031,
+   "train_ms": 6.782815933227539,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 4x32",
+   "params": 5506992,
+   "gflops": 0.483672064,
+   "infer_ms": 2.381824016571045,
+   "train_ms": 8.947711944580078,
+   "exchanges": 4,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 4 passes, 128 once",
+   "params": 5478864,
+   "gflops": 0.404127744,
+   "infer_ms": 1.6540800333023071,
+   "train_ms": 6.847104072570801,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 8x16",
+   "params": 5611056,
+   "gflops": 0.617693184,
+   "infer_ms": 3.373152017593384,
+   "train_ms": 11.8405122756958,
+   "exchanges": 8,
+   "batch": 32,
+   "T": 20
+  },
+  {
+   "name": "tf_L4 8 passes, 128 once",
+   "params": 5545424,
+   "gflops": 0.404127744,
+   "infer_ms": 1.7111040353775024,
+   "train_ms": 6.9324798583984375,
+   "exchanges": 1,
+   "batch": 32,
+   "T": 20
+  }
+ ],
+ "pointer": [
+  {
+   "name": "full_d3",
+   "params": 602768,
+   "gflops": 21.446524928,
+   "infer_ms": 2.271967887878418,
+   "train_ms": 6.464352130889893,
+   "exchanges": 0,
+   "batch": 512
+  },
+  {
+   "name": "full_d8",
+   "params": 1594128,
+   "gflops": 57.187237888,
+   "infer_ms": 5.656576156616211,
+   "train_ms": 15.862784385681152,
+   "exchanges": 0,
+   "batch": 512
+  },
+  {
+   "name": "R2_b8",
+   "params": 1598496,
+   "gflops": 55.98347264,
+   "infer_ms": 5.212031841278076,
+   "train_ms": 18.355487823486328,
+   "exchanges": 2,
+   "batch": 512
+  },
+  {
+   "name": "R4_b8",
+   "params": 1602864,
+   "gflops": 55.991861248,
+   "infer_ms": 5.321887969970703,
+   "train_ms": 18.787551879882812,
+   "exchanges": 4,
+   "batch": 512
+  },
+  {
+   "name": "R8_b8",
+   "params": 1611600,
+   "gflops": 56.008638464,
+   "infer_ms": 5.728384017944336,
+   "train_ms": 19.91257667541504,
+   "exchanges": 8,
+   "batch": 512
+  },
+  {
+   "name": "R8_b2_once",
+   "params": 1598368,
+   "gflops": 55.98347264,
+   "infer_ms": 5.243904113769531,
+   "train_ms": 12.897279739379883,
+   "exchanges": 1,
+   "batch": 512
+  },
+  {
+   "name": "R8_b8_once",
+   "params": 1610704,
+   "gflops": 56.008638464,
+   "infer_ms": 5.265408039093018,
+   "train_ms": 12.851200103759766,
+   "exchanges": 1,
+   "batch": 512
+  },
+  {
+   "name": "R8_b32_once",
+   "params": 1660048,
+   "gflops": 56.10930176,
+   "infer_ms": 5.2663679122924805,
+   "train_ms": 12.868608474731445,
+   "exchanges": 1,
+   "batch": 512
+  },
+  {
+   "name": "R8_b0",
+   "params": 1594128,
+   "gflops": 55.975084032,
+   "infer_ms": 5.171199798583984,
+   "train_ms": 11.758591651916504,
+   "exchanges": 0,
+   "batch": 512
+  }
+ ]
+}

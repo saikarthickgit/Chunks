@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "fwd_k4", "seed": 1, "test_acc": 0.850930186909773, "dev_acc": 0.8490414642609299, "best_epoch": 5, "epochs": 8, "train_seconds": 32.279359102249146}

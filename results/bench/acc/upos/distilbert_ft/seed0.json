@@ -1,0 +1,1 @@
+{"task": "upos", "model": "distilbert_ft", "seed": 0, "test_acc": 0.9715751914364752, "dev_acc": 0.970736186521878, "best_epoch": 2, "epochs": 3, "train_seconds": 62.340527296066284}

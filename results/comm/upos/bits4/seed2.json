@@ -1,0 +1,1 @@
+{"task": "upos", "kind": "bits", "size": 4, "seed": 2, "test_acc": 0.8735808792146821, "dev_acc": 0.8678316932473702, "train_acc": 0.9673393983756841, "best_epoch": 6, "epochs_run": 8}

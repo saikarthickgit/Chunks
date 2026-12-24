@@ -1,0 +1,1 @@
+{"model": "mingru1", "seed": 0, "test_acc": 0.87812, "dev_acc": 0.8724, "best_epoch": 3, "train_seconds": 26.79375696182251, "epochs": 5, "params": 4170994}

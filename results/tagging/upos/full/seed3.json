@@ -1,0 +1,1 @@
+{"task": "upos", "treebank": "en_ewt", "name": "full", "cfg": {"kind": "full"}, "seed": 3, "test_acc": 0.9249889748626869, "dev_acc": 0.923427020121367, "best_epoch": 61, "epochs_run": 72, "seconds": 323.5697772502899, "params": 1222082}

@@ -1,0 +1,1 @@
+{"task": "edge", "name": "L16o0_d1q1", "cfg": {"kind": "block", "L": 16, "o": 0, "d": 1, "q": 1, "exp": 1}, "seed": 0, "test_acc": 0.9440579267627751, "dev_acc": 0.9476275156141568, "best_epoch": 77, "epochs_run": 80, "seconds": 519.2738208770752, "params": 1506994}

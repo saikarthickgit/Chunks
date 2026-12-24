@@ -1,0 +1,1 @@
+{"name": "L256o0_d0q1", "cfg": {"kind": "block", "L": 256, "o": 0, "d": 0, "q": 1}, "seed": 1, "test_acc": 0.6175590289324908, "dev_acc": 0.6538915094339622, "best_epoch": 48, "epochs_run": 59, "seconds": 338.87500953674316}

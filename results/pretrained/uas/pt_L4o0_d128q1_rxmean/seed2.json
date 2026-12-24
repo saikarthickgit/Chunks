@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "en_ewt", "name": "pt_L4o0_d128q1_rxmean", "cfg": {"kind": "block", "L": 4, "o": 0, "d": 128, "q": 1, "enc": "pt", "rx": "mean"}, "seed": 2, "plm": "roberta-base", "lr": 2e-05, "test_acc": 0.8811289740608588, "dev_acc": 0.8829846694346855, "best_epoch": 13, "epochs_run": 15, "seconds": 256.22405076026917}

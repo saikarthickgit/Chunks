@@ -1,0 +1,1 @@
+{"task": "index4", "kind": "bits", "size": 3, "seed": 1, "test_acc": 0.7426, "dev_acc": 0.775, "train_acc": 0.7462, "best_epoch": 0, "epochs_run": 4}

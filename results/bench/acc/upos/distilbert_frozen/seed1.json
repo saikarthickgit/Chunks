@@ -1,0 +1,1 @@
+{"task": "upos", "model": "distilbert_frozen", "seed": 1, "test_acc": 0.9594675860962996, "dev_acc": 0.9602363462152667, "best_epoch": 7, "epochs": 8, "train_seconds": 42.359025716781616}

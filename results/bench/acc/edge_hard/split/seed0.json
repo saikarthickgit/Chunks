@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "split", "seed": 0, "test_acc": 0.8423153257289917, "dev_acc": 0.8393693615544761, "best_epoch": 6, "epochs": 8, "train_seconds": 20.068952322006226}

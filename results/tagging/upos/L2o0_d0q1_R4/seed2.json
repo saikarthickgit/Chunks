@@ -1,0 +1,1 @@
+{"task": "upos", "treebank": "en_ewt", "name": "L2o0_d0q1_R4", "cfg": {"kind": "block", "L": 2, "o": 0, "d": 0, "q": 1, "R": 4}, "seed": 2, "test_acc": 0.8837750070159964, "dev_acc": 0.8812280421590546, "best_epoch": 34, "epochs_run": 45, "seconds": 225.02439069747925, "params": 2412994}

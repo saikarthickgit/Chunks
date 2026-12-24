@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "distilbert_ft", "seed": 1, "test_acc": 0.9649424786473767, "dev_acc": 0.9649031587157156, "best_epoch": 2, "epochs": 3, "train_seconds": 63.13376498222351}

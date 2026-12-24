@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "split_overlap", "seed": 0, "test_acc": 0.9298631689036082, "dev_acc": 0.93049958837038, "best_epoch": 6, "epochs": 8, "train_seconds": 20.833842039108276}

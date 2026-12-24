@@ -1,0 +1,1 @@
+{"task": "upos", "model": "meet_k4", "seed": 0, "test_acc": 0.8568736719720964, "dev_acc": 0.8562759501756627, "best_epoch": 6, "epochs": 8, "train_seconds": 30.214662075042725}

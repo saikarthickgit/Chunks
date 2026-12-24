@@ -1,0 +1,1 @@
+{"task": "clue", "kind": "bits", "size": 16, "seed": 1, "test_acc": 0.9986, "dev_acc": 0.9993333333333333, "train_acc": 0.9988, "best_epoch": 0, "epochs_run": 1}

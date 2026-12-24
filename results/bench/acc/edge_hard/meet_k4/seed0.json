@@ -1,0 +1,1 @@
+{"task": "edge_hard", "model": "meet_k4", "seed": 0, "test_acc": 0.8698610717323504, "dev_acc": 0.8714000693962526, "best_epoch": 5, "epochs": 8, "train_seconds": 31.836246967315674}

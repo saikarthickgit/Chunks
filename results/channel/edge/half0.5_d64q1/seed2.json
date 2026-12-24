@@ -1,0 +1,1 @@
+{"task": "edge", "name": "half0.5_d64q1", "cfg": {"kind": "half", "p": 0.5, "d": 64, "q": 1, "exp": 1}, "seed": 2, "test_acc": 0.9434036335085385, "dev_acc": 0.9439625260235948, "best_epoch": 71, "epochs_run": 80, "seconds": 229.51184701919556, "params": 1529233}

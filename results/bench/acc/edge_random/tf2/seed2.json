@@ -1,0 +1,1 @@
+{"task": "edge_random", "model": "tf2", "seed": 2, "test_acc": 0.936791877287781, "dev_acc": 0.9341609255167035, "best_epoch": 7, "epochs": 8, "train_seconds": 16.363438606262207}

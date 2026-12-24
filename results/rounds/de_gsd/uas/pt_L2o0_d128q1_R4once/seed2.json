@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "de_gsd", "name": "pt_L2o0_d128q1_R4once", "cfg": {"kind": "block", "L": 2, "o": 0, "d": 128, "q": 1, "enc": "pt", "R": 4, "once": true}, "seed": 2, "plm": "xlm-roberta-base", "test_acc": 0.8070718098010674, "dev_acc": 0.8318108974358974, "best_epoch": 6, "epochs_run": 11, "seconds": 380.3587713241577}

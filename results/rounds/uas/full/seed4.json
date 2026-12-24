@@ -1,0 +1,1 @@
+{"task": "uas", "treebank": "en_ewt", "name": "full", "cfg": {"kind": "full"}, "seed": 4, "test_acc": 0.8832538187066512, "dev_acc": 0.8888534014691791, "best_epoch": 38, "epochs_run": 49, "seconds": 260.43573546409607, "params": 1349296}

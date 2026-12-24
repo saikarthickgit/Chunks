@@ -1,0 +1,1 @@
+{"task": "upos", "model": "split_overlap", "seed": 2, "test_acc": 0.8778414785711423, "dev_acc": 0.8727642925582881, "best_epoch": 7, "epochs": 8, "train_seconds": 19.05446481704712}
